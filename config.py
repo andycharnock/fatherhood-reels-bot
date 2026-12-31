@@ -62,6 +62,10 @@ PORT = int(_get("PORT", "10000"))
 # Render sets RENDER_EXTERNAL_URL automatically. No action needed.
 BASE_URL = _get("RENDER_EXTERNAL_URL", "").rstrip("/")
 
+# Trigger endpoint. Optional: /generate stays disabled until this is
+# set in Render, so deploying this code alone changes nothing.
+GENERATE_SECRET = _get("GENERATE_SECRET", "")
+
 # Webhook path derived from the bot token so it is unguessable but stable.
 WEBHOOK_PATH = hashlib.sha256(TELEGRAM_BOT_TOKEN.encode()).hexdigest()[:32]
 WEBHOOK_SECRET = hashlib.sha256(
